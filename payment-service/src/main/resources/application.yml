@@ -16,15 +16,6 @@ spring:
 server:
   port: 5006
 
-# razorpay:
-#   api:
-#     key: rzp_test_p05gsP0O9199nI
-#     secret: rklxNAQymw4rgmkQMRRgw4An
-
-# stripe:
-#   api:
-#     secret:  ${STRIPE_SECRET_KEY}
-#     publishable: pk_test_51RhTT5ClL4CK39dMS33ErcIsWvDDsu6X1Wj79t49LusRWrOBQ6ybUb0ORjPkZBYvz7X22VfZZmRtZdUozWbmsQmK00hk3A5R3e
 eureka:
   instance:
     prefer-ip-address: true
