@@ -1,0 +1,9 @@
+23/7/25 12:47:41: PM [main] INFO  com.logging.DemoApplication - Starting DemoApplication using Java 21.0.3 with PID 21424 (C:\Users\asus\Downloads\demo\demo\target\classes started by asus in C:\Users\asus\OneDrive\Desktop\sallonMicroservices\Backend)
+23/7/25 12:47:41: PM [main] DEBUG com.logging.DemoApplication - Running with Spring Boot v3.5.3, Spring v6.2.8
+23/7/25 12:47:41: PM [main] INFO  com.logging.DemoApplication - No active profile set, falling back to 1 default profile: "default"
+23/7/25 12:47:43: PM [main] INFO  com.logging.DemoApplication - Started DemoApplication in 2.702 seconds (process running for 3.129)
+23/7/25 12:47:58: PM [http-nio-8080-exec-1] INFO  c.logging.controller.HomeController - THis is api calling default value
+23/7/25 12:47:58: PM [http-nio-8080-exec-1] DEBUG c.logging.controller.HomeController - This is api calling default value
+23/7/25 12:47:58: PM [http-nio-8080-exec-1] ERROR c.logging.controller.HomeController - This is api calling default value
+23/7/25 12:47:58: PM [http-nio-8080-exec-1] WARN  c.logging.controller.HomeController - This is home apidefault value
+23/7/25 12:47:58: PM [http-nio-8080-exec-1] TRACE c.logging.controller.HomeController - This is api callingdefault value

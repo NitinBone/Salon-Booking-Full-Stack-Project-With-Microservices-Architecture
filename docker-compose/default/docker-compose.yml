@@ -1,0 +1,308 @@
+services:
+
+  nbsalon_userdb:
+    image: mysql
+    container_name: nbsalon_userdb
+    ports:
+      - 3301:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_userdb
+    networks:
+      - nb
+
+  nbsalon_bookingdb:
+    image: mysql
+    container_name: nbsalon_bookingdb
+    ports:
+      - 3302:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_bookingdb
+    networks:
+      - nb
+
+  nbsalon_categorydb:
+    image: mysql
+    container_name: nbsalon_categorydb
+    ports:
+      - 3303:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_categorydb
+    networks:
+      - nb
+
+  nbsalon_paymentdb:
+    image: mysql
+    container_name: nbsalon_paymentdb
+    ports:
+      - 3304:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_paymentdb
+    networks:
+      - nb
+
+  nbsalon_servicedb:
+    image: mysql
+    container_name: nbsalon_servicedb
+    ports:
+      - 3307:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_servicedb
+    networks:
+      - nb
+
+  nbsalon_salondb:
+    image: mysql
+    container_name: nbsalon_salondb
+    ports:
+      - 3305:3306
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: nbsalon_salondb
+    networks:
+      - nb
+
+  eurekaserver:
+    image: "nitin5225/salon-eurekaserver:v1"
+    ports:
+      - "8070:8070"
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:8070/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    container_name: eurekaserver
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  user:
+    image: "nitin5225/salon-user:v1"
+    ports:
+      - "5001:5001"
+    container_name: user
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5001/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_userdb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: user-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_userdb:3306/nbsalon_userdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  booking:
+    image: "nitin5225/salon-booking:v1"
+    ports:
+      - "5005:5005"
+    container_name: booking
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5005/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_bookingdb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: booking-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_bookingdb:3306/nbsalon_bookingdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  category:
+    image: "nitin5225/salon-category:v1"
+    ports:
+      - "5003:5003"
+    container_name: category
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5003/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_categorydb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: category-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_categorydb:3306/nbsalon_categorydb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  payment:
+    image: "nitin5225/salon-payment:v1"
+    ports:
+      - "5006:5006"
+    container_name: payment
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5006/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_paymentdb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: payment-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_paymentdb:3306/nbsalon_paymentdb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  salon:
+    image: "nitin5225/salon:v1"
+    ports:
+      - "5002:5002"
+    container_name: salon
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5002/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_salondb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: salon-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_salondb:3306/nbsalon_salondb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  service-offering:
+    image: "nitin5225/salon-service-offering:v1"
+    ports:
+      - "5004:5004"
+    container_name: service-offering
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5004/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    depends_on:
+      nbsalon_servicedb:
+        condition: service_healthy
+    environment:
+      SPRING_APPLICATION_NAME: service-offering-service
+      SPRING_DATASOURCE_URL: jdbc:mysql://nbsalon_servicedb:3306/nbsalon_servicedb
+      SPRING_DATASOURCE_USERNAME: root
+      SPRING_DATASOURCE_PASSWORD: root
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 700m
+    networks:
+      - nb
+
+  gateway:
+    image: "nitin5225/salon-gateway:v1"
+    ports:
+      - "5000:5000"
+    container_name: gateway-server
+    healthcheck:
+      test: ["CMD-SHELL", "curl --fail --silent localhost:5000/actuator/health | grep UP || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    environment:
+      SPRING_APPLICATION_NAME: gateway-server
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eurekaserver:8070/eureka/
+    deploy:
+      resources:
+        limits:
+          memory: 500m
+    networks:
+      - nb
+
+networks:
+  nb:
+    driver: bridge
