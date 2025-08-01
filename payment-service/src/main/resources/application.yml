@@ -23,7 +23,7 @@ razorpay:
 
 stripe:
   api:
-    secret: sk_test_51RhTT5ClL4CK39dM42Y0zxIIAJu3gnrczGb2PBwGuvqm5MgsraHXQxPSFKzRYN7kfTYVa3vSGOmCzHlh3Kjila4L00QObciwx3
+    secret:  ${STRIPE_SECRET_KEY}
     publishable: pk_test_51RhTT5ClL4CK39dMS33ErcIsWvDDsu6X1Wj79t49LusRWrOBQ6ybUb0ORjPkZBYvz7X22VfZZmRtZdUozWbmsQmK00hk3A5R3e
 eureka:
   instance:
